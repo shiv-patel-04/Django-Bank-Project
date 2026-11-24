@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bank Accounts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071a35, #102d50);
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #a9bfd8;
+        }
+
+        .table-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            margin-bottom: 20px;
+            color: #35d6c0;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th {
+            background: #12395f;
+            color: #35d6c0;
+            text-align: left;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #e0eaf5;
+        }
+
+        tr:hover td {
+            background: rgba(53, 214, 192, 0.08);
+        }
+
+        .balance {
+            color: #35d6c0;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #a9bfd8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #20bfae;
+            color: #071a35;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #35d6c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Bank Accounts</h1>
+        <p>Manage and view all registered bank accounts</p>
+    </div>
+
+    <div class="table-card">
+
+        <h2>All Bank Accounts</h2>
+
+ 
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Account Holder</th>
+        <th>Card Number</th>
+        <th>Balance</th>
+    </tr>
+
+    {% for account in accounts %}
+    <tr>
+        <td>#{{ account.id }}</td>
+        <td>{{ account.account_holder }}</td>
+        <td>{{ account.card_number }}</td>
+        <td class="balance">
+            ₹ {{ account.balance|floatformat:2 }}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="empty">
+            No bank accounts found.
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

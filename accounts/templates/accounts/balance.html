@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Balance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071a35, #102d50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 40px 25px;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #35d6c0;
+            margin-bottom: 12px;
+        }
+
+        .name {
+            color: #a9bfd8;
+            margin-bottom: 30px;
+        }
+
+        .balance-box {
+            background: #12395f;
+            border-radius: 12px;
+            padding: 25px 15px;
+            margin-bottom: 25px;
+        }
+
+        .balance-box p {
+            color: #a9bfd8;
+            margin-bottom: 12px;
+        }
+
+        .amount {
+            color: #35d6c0;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            background: #20bfae;
+            color: #071a35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">🏦</div>
+
+    <h1>Account Balance</h1>
+
+    <div class="name">
+        Welcome, {{ account.account_holder }}
+    </div>
+
+    <div class="balance-box">
+        <p>Available Balance</p>
+
+        <div class="amount">
+            ₹ {{ account.balance|floatformat:2 }}
+        </div>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

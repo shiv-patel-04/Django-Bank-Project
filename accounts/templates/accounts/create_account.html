@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Bank Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #f5f8ff;
+            background: linear-gradient(115deg, #102c50 0%, #124c69 55%, #087f83 100%);
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .brand-icon {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: #35d0c2;
+            color: #102c50;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .brand h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .brand p {
+            color: #c1d8e8;
+            font-size: 13px;
+        }
+
+        .account-card {
+            padding: 38px 46px;
+            border: 1px solid rgba(220, 240, 255, 0.22);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(14px);
+        }
+
+        .card-heading {
+            margin-bottom: 28px;
+        }
+
+        .card-heading h2 {
+            margin-bottom: 12px;
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-heading p {
+            color: #d0e0ed;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 10px;
+            color: #eaf3fc;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(220, 240, 255, 0.24);
+            border-radius: 15px;
+            outline: none;
+            background: rgba(7, 30, 53, 0.65);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #91aabe;
+        }
+
+        .field input:focus {
+            border-color: #35d0c2;
+            box-shadow: 0 0 0 3px rgba(53, 208, 194, 0.15);
+        }
+
+        .field small {
+            display: block;
+            margin-top: 8px;
+            color: #c1d8e8;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 4px;
+            padding: 17px;
+            border: none;
+            border-radius: 15px;
+            background: #35d0c2;
+            color: #082d4b;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #4de0d2;
+            transform: translateY(-1px);
+        }
+
+        .card-number-result {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid rgba(53, 208, 194, 0.45);
+            border-radius: 15px;
+            background: rgba(7, 40, 60, 0.5);
+            color: #e8fffc;
+            text-align: center;
+        }
+
+        .card-number-result p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .card-number-result strong {
+            display: block;
+            margin: 12px 0;
+            color: #35d0c2;
+            font-size: 28px;
+            letter-spacing: 5px;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 24px;
+            color: #35d0c2;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            color: #c1d8e8;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .account-card {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
+            .card-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <h1>SecureBank</h1>
+            <p>Your banking, made simple.</p>
+        </div>
+
+        <div class="account-card">
+            <div class="card-heading">
+                <h2>Open a New Account</h2>
+                <p>Enter your details below to create your demo bank account.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="account_holder">Account Holder Name</label>
+                    <input type="text" id="account_holder" name="account_holder" placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="balance">Opening Balance</label>
+                    <input type="number" id="balance" name="balance" min="0" step="0.01" value="0" required>
+                    <small>Enter your starting balance.</small>
+                </div>
+
+                <div class="field">
+                    <label for="pin">Create 4-Digit PIN</label>
+                    <input type="password" id="pin" name="pin" placeholder="Create your 4-digit PIN" inputmode="numeric"
+                        pattern="[0-9]{4}" maxlength="4" required>
+                    <small>Your PIN will be used to log in to your account.</small>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Open Account
+                </button>
+            </form>
+
+            {% if card_number %}
+            <div class="card-number-result">
+                <p>Account created successfully!</p>
+                <p>Your Demo Card Number</p>
+                <strong>{{ card_number }}</strong>
+                <p>Please save this number for future login.</p>
+            </div>
+            {% endif %}
+
+            <a href="{% url 'login' %}" class="back-link">
+                Back to Login
+            </a>
+        </div>
+
+        <p class="footer-note">
+            Demo banking project · Do not use real banking details
+        </p>
+
+    </div>
+</body>
+
+</html>

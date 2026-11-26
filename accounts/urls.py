@@ -12,6 +12,6 @@ urlpatterns = [
     path('withdraw/', views.withdraw, name='withdraw'),
     path('balance/', views.balance, name='balance'),
     path('show_accounts/', views.show_accounts, name='show_accounts'),
-    path('admin-login/', views.admin_login, name='admin_login'),
-    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('admin_login/', views.admin_login, name='admin_login'),
+    path('admin_dashboard/', views.admin_dashboard, name='admin_dashboard'),
 ]

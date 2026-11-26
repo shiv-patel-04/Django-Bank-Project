@@ -1,64 +1,78 @@
 # Django Bank Management System
 
-A beginner-friendly banking web application built using Python and Django. This project demonstrates basic banking operations and account management.
-
-## Features
-
-- Create a new bank account
-- Login and logout
-- View account dashboard
-- Deposit money
-- Withdraw money
-- Check account balance
-- Admin login and account overview
+A web-based Bank Management System developed using Python and Django with a MySQL database.
 
 ## Technologies Used
 
 - Python
 - Django
-- HTML and CSS
-- SQLite
+- MySQL
+- HTML
+- CSS
+- JavaScript
 
-## Getting Started
+## Database
 
-### 1. Clone the repository
+This project uses **MySQL** as its database to store and manage account information.
 
-```bash
-git clone https://github.com/shiv-patel-04/Django-Bank-Project.git
-cd Django-Bank-Project
-```
+Database name: `django_bank`
 
-### 2. Create and activate a virtual environment
+## Features
 
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
+- User Registration
+- User Login and Authentication
+- Bank Account Management
+- Deposit Money
+- Withdraw Money
+- Check Account Balance
+- Custom Admin Dashboard
 
-### 3. Install Django
+## Project Setup
 
-```bash
-pip install django
-```
+1. Clone this repository:
 
-### 4. Apply database migrations
+   ```bash
+   git clone https://github.com/shiv-patel-04/Django-Bank-Project.git
+   ```
 
-```bash
-python manage.py migrate
-```
+2. Open the project folder:
 
-### 5. Start the development server
+   ```bash
+   cd Django-Bank-Project
+   ```
 
-```bash
-python manage.py runserver
-```
+3. Create and activate a virtual environment.
 
-Open the application in your browser:
+4. Install dependencies:
 
-http://127.0.0.1:8000/
+   ```bash
+   pip install django==5.2 mysqlclient python-dotenv
+   ```
 
-## Project Purpose
+5. Create a `.env` file in the project root and configure your own MySQL credentials and Django Secret Key.
 
-This is a learning and demonstration project created to practice Python, Django, database operations, and web application development.
+6. Create the MySQL database:
 
-**Note:** This is a demo project, not a real banking application. Use only test data.
+   ```sql
+   CREATE DATABASE django_bank;
+   ```
+
+7. Apply migrations:
+
+   ```bash
+   python manage.py migrate
+   ```
+
+8. Run the development server:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+9. Open in your browser:
+
+   `http://127.0.0.1:8000/`
+
+## Developer
+
+Developed as a Python and Django learning project.
